@@ -59,7 +59,7 @@ exports.check_xml_ids = {
     test.done();
   },
   load_ids: function (test) {
-    test.expect(1);
+    test.expect(2);
 
     var XMLdata = grunt.file.read('test/fixtures/same10-1.xml');
 
@@ -71,8 +71,8 @@ exports.check_xml_ids = {
       }
     };
 
-    parseString(XMLdata, { attrValueProcessors: [attrProcessor] }, function (err, result) {
-      // console.log(JSON.stringify(result));
+    parseString(XMLdata, { attrValueProcessors: [attrProcessor] }, function (err) {
+      test.ifError(err);
     });
 
     test.equal(ids.length, 10, 'file should have 10 id attributes');

@@ -40,7 +40,12 @@ module.exports = function (grunt) {
           var XMLdata = grunt.file.read(filepath);
           var ids = new Set();
 
-          parseString(XMLdata, { attrValueProcessors: [attrProcessor.bind(null, ids)] }, function (err, result) {
+          parseString(XMLdata, { attrValueProcessors: [attrProcessor.bind(null, ids)] }, function (err) {
+
+            if (err) {
+              grunt.fail.warn('File "' + filepath + '" could not be parsed: ' + err.message);
+              return;
+            }
 
             ids.forEach(function (id) {
               allids.add(id);
