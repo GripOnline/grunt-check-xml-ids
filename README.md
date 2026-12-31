@@ -43,4 +43,5 @@ grunt.initConfig({
 In lieu of a formal styleguide, take care to maintain the existing coding style. Add unit tests for any new or changed functionality. Lint and test your code using [Grunt](http://gruntjs.com/).
 
 ## Release History
-0.1.0: First release
+- 0.1.1: Report XML files that cannot be parsed, instead of listing their ids as missing
+- 0.1.0: First release

@@ -1,7 +1,7 @@
 {
   "name": "grunt-check-xml-ids",
   "description": "Grunt plugin to check if a set of XML files contain the same ids",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "homepage": "https://github.com/GripOnline/grunt-check-xml-ids",
   "author": {
     "name": "Erik Hoogeboom",
