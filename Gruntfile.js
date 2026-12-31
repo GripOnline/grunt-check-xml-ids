@@ -17,7 +17,7 @@ module.exports = function (grunt) {
         'Gruntfile.js',
         'eslint.config.js',
         'tasks/*.js',
-        '<%= nodeunit.tests %>'
+        'test/*.js'
       ]
     },
 
@@ -59,11 +59,12 @@ module.exports = function (grunt) {
           { src: 'test/fixtures/*.xml' },
         ]
       },
-    },
-
-    // Unit tests.
-    nodeunit: {
-      tests: ['test/*_test.js']
+      invalid_xml: {
+        files: [
+          { src: 'test/fixtures/invalid/unclosed-tag.xml' },
+          { src: 'test/fixtures/same10-1.xml' }
+        ]
+      },
     }
 
   });
@@ -73,10 +74,19 @@ module.exports = function (grunt) {
 
   // These plugins provide necessary tasks.
   grunt.loadNpmTasks('grunt-eslint');
-  grunt.loadNpmTasks('grunt-contrib-nodeunit');
 
-  // register test task
-  grunt.registerTask('test', ['nodeunit']);
+  // Run the unit tests with the test runner of Node.js.
+  grunt.registerTask('test', 'Run the unit tests', function () {
+    var done = this.async();
+
+    grunt.util.spawn({
+      cmd: process.execPath,
+      args: ['--test'].concat(grunt.file.expand('test/*_test.js')),
+      opts: { stdio: 'inherit' }
+    }, function (err) {
+      done(!err);
+    });
+  });
 
   // By default, lint and run all tests.
   grunt.registerTask('default', ['eslint', 'test']);
